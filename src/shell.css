@@ -532,6 +532,11 @@
 [data-helper="bar"] .cc-helper-float {
   display: none;
 }
+/* Room under the last line so the page scrolls clear of the round Helper (specs/ui U5; 11/28 sweep: on 10 pages the
+   last control sat under it with no way to scroll it out). */
+html:not([data-helper="bar"]) body:has(.cc-helper-float) {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
 .cc-report[data-hovered],
 .cc-report[data-pressed] {
   background: var(--cc-hover);
