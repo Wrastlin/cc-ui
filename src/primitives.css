@@ -1317,6 +1317,13 @@ button.ui-countrow-hit[data-focus-visible] {
 .ui-listrow {
   outline: none;
 }
+/* A row with nothing assigned yet (a job with no crew): page fill and a dashed edge, the open-slot look, so it never
+   reads as a heading or a filled row beside tinted ones. */
+.ui-listrow.ui-listrow-open {
+  background: var(--cc-panel);
+  outline: 1px dashed var(--cc-line);
+  outline-offset: -4px;
+}
 .ui-rowlist-more {
   display: flex;
   justify-content: center;
