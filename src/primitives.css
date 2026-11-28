@@ -308,13 +308,7 @@ button.ui-countrow-hit[data-focus-visible] {
   line-height: var(--cc-lh-body);
   overflow-wrap: anywhere;
 }
-/* Two lines of name at most on a line that opens; the opened line shows the whole name. */
-button.ui-countrow-hit .ui-countrow-title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
+/* The whole name shows on every line, tappable or not (Aaron 11/23: "we cant have truncated text like that"). */
 .ui-countrow-code {
   font-weight: 400;
 }
