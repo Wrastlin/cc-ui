@@ -205,8 +205,11 @@
   text-decoration: none;
   cursor: pointer;
 }
+/* No fixed cap in the bar: the label keeps its whole name while the bar has room and shrinks only when the icons
+   need it (Aaron 11/23: "we cant have truncated text like that"; "Material o..." had 50 px spare, 11/28). */
 .cc-bar .cc-back {
-  max-width: var(--cc-back-max);
+  flex: 0 1 auto;
+  min-width: 0;
 }
 .cc-back:hover {
   border-color: var(--cc-accent);
