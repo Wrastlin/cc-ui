@@ -1768,7 +1768,9 @@ button.ui-countrow-hit[data-focus-visible] {
    36 on a desk (--cc-ctl-h); the number is 16px or more so iOS does not zoom on focus. */
 .ui-step {
   display: inline-flex;
-  min-width: 0;
+  /* The joined minus, number and plus cannot shrink, so the field never does: at min-width 0 a 175 px slot let the
+     plus slide under the next field (job page Days beside First day at 390, 11/28). */
+  min-width: max-content;
 }
 .ui-step-box {
   display: inline-flex;
