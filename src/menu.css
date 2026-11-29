@@ -119,10 +119,13 @@
 .cc-frame > .cc-side { position: sticky; top: 0; height: 100dvh; }
 .cc-frame-main { min-width: 0; }
 .cc-frame .cc-bar-logo { display: none; }
+/* The rail is the menu on a desk; the bar's menu button takes its place where the rail is hidden. */
+.cc-frame .cc-bar-hubmenu { display: none; }
 @media (max-width: 900px) {
   .cc-frame, .cc-frame-folded { display: block; }
   .cc-frame > .cc-side { display: none; }
   .cc-frame .cc-bar-logo { display: revert; }
+  .cc-frame .cc-bar-hubmenu { display: inline-flex; }
   .cc-frame-main { padding-bottom: calc(var(--cc-phone-tabs-h) + 18px); }
 }
 @media print {

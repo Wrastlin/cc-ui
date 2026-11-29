@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
+import { HubMenuContext } from "./hubMenu";
 import { Menu as MenuIcon, MoreHorizontal } from "lucide-react";
 import ActionMenu, { type MenuEntry } from "./ActionMenu";
 import { BackButton } from "./BackButton";
@@ -114,6 +115,7 @@ export function AppBar({
   account?: ReactNode;
   className?: string;
 }) {
+  const hubMenu = useContext(HubMenuContext);
   return (
     <header className={["cc-bar", className].filter(Boolean).join(" ")}>
       {back ? (
@@ -123,6 +125,10 @@ export function AppBar({
         </>
       ) : onMenu ? (
         <button type="button" className="cc-bar-icon cc-bar-menu" onClick={onMenu} aria-label="Menu" title="Menu">
+          <MenuIcon size={22} aria-hidden />
+        </button>
+      ) : hubMenu ? (
+        <button type="button" className="cc-bar-icon cc-bar-menu cc-bar-hubmenu" onClick={hubMenu} aria-label="Menu" title="Menu">
           <MenuIcon size={22} aria-hidden />
         </button>
       ) : null}
