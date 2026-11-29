@@ -130,6 +130,21 @@ export default function Sheet({
     (el: HTMLElement | null) => (el ? dragToClose(el, onClose) : undefined),
     [onClose],
   );
+  // A refusal is drawn at the foot of the body while Save sits in the footer, so on a long form (the calendar's Add a
+  // job, 11/29) the message landed below the fold and Save looked dead. Any alert that appears is brought into view.
+  const body = useCallback((el: HTMLElement | null) => {
+    if (!el || typeof MutationObserver === "undefined") return undefined;
+    const watch = new MutationObserver((changes) => {
+      for (const c of changes) {
+        for (const n of Array.from(c.addedNodes)) {
+          const at = n instanceof Element ? (n.matches("[role=alert]") ? n : n.querySelector("[role=alert]")) : null;
+          if (at) return at.scrollIntoView({ block: "nearest" });
+        }
+      }
+    });
+    watch.observe(el, { childList: true, subtree: true });
+    return () => watch.disconnect();
+  }, []);
   // React Aria's own focus return missed after a drag close of a sheet its caller unmounts
   // (time off, n64d), leaving focus on the body. Read in render, before React Aria moves
   // focus in, so this is the opener.
@@ -179,7 +194,7 @@ export default function Sheet({
             </Heading>
           ) : null}
           {/* the ONLY scroll region in here */}
-          <div className="ui-sheet-body">{children}</div>
+          <div ref={body} className="ui-sheet-body">{children}</div>
           {footer ? <div className="ui-sheet-foot">{footer}</div> : null}
           {actions && placement === "center" ? (
             <div className="ui-sheet-desk-acts">
