@@ -3,10 +3,12 @@
 import { SectionTabRow } from "./ContextRow";
 import { useEffect, useState, type ReactNode } from "react";
 import { MENU_FOLD_KEY } from "./menu";
-import { MenuSheet, PhoneTabs } from "./PhoneMenu";
+import { HubMenuContext } from "./hubMenu";
+import { MenuSheet } from "./PhoneMenu";
 import { SideMenu } from "./SideMenu";
 
 const APPS_KEY = "cc-menu-apps";
+
 
 function readJSON<T>(key: string, ok: (v: unknown) => v is T): T | null {
   try {
@@ -27,8 +29,7 @@ const isBool = (v: unknown): v is boolean => typeof v === "boolean";
  * does not know (a crew member on a signing link, a page opened on the vercel.app address) gets the page with no rail.
  * The last answer is kept in this browser so the rail draws at once on the next page, then is checked again.
  *
- * Where the rail does not fit, the main app's phone tabs and Menu sheet take its place, so the menu is one tap away in
- * every app.
+ * Where the rail does not fit, the app's own top bar shows a menu button that opens the Menu sheet (HubMenuContext).
  */
 export function HubFrame({ basePath, path, children }: { basePath: string; path: string; children: ReactNode }) {
   const [apps, setApps] = useState<string[] | null>(null);
@@ -67,13 +68,13 @@ export function HubFrame({ basePath, path, children }: { basePath: string; path:
   if (!apps) return <>{children}</>;
   const here = basePath + path;
   return (
-    <div className={`cc-frame${folded ? " cc-frame-folded" : ""}`}>
+    <HubMenuContext.Provider value={() => setMenu(true)}>
+    <div className={`cc-frame cc-hubframe${folded ? " cc-frame-folded" : ""}`}>
       <SideMenu apps={apps} path={here} folded={folded} onFold={fold} logoHref="/" />
       <div className="cc-frame-main">
         <SectionTabRow apps={apps} path={here} />
         {children}
       </div>
-      <PhoneTabs apps={apps} path={here} onMenu={() => setMenu(true)} />
       <MenuSheet
         apps={apps}
         path={here}
@@ -82,5 +83,6 @@ export function HubFrame({ basePath, path, children }: { basePath: string; path:
         extra={[["All apps", "/apps"]]}
       />
     </div>
+    </HubMenuContext.Provider>
   );
 }
