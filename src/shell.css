@@ -109,6 +109,13 @@
     display: none;
   }
 }
+/* At 320 a bar with only the menu, logo, name and account still had 79 px for "Material Orders" (104), so the name
+   was cut to "Materia..." (11/29 Lane C sweep). Under 350 the name drops in every bar; the page title names it. */
+@media (max-width: 349px) {
+  .cc-bar .cc-bar-product {
+    display: none;
+  }
+}
 
 /* ------------------------------------------- icon controls: menu, More, Helper, bell */
 /* 48 px targets with no box: the bar's icons read as chrome, the action as the one command (Apple toolbars, M3 top
