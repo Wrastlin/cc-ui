@@ -283,6 +283,8 @@
   flex: 0 0 auto;
   border: none;
   border-radius: 999px;
+  /* WebKit gives a button side padding: the initials sat 39 px wide in the 30 px circle and widened 390 pages. */
+  padding: 0;
   background: var(--cc-accent);
   color: var(--cc-panel);
   font: 600 var(--cc-fs-caption) / 1 var(--cc-font-sans);
@@ -386,8 +388,8 @@
   display: flex;
   align-items: center;
   gap: var(--cc-space-3);
-  height: var(--cc-row2-h);
-  padding: 0 var(--cc-space-4);
+  min-height: var(--cc-row2-h);
+  padding: var(--cc-space-2) var(--cc-space-4);
   background: var(--cc-panel);
   border-bottom: 1px solid var(--cc-line);
   flex: 0 0 auto;
@@ -396,9 +398,8 @@
   font-size: var(--cc-fs-body);
   font-weight: 600;
   letter-spacing: -0.005em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* A job name is never cut ("26526 - 5509 Rental Property" at 390): it wraps and the row grows. */
+  overflow-wrap: anywhere;
   min-width: 0;
 }
 .cc-record-sub {
