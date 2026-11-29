@@ -91,6 +91,21 @@
     display: none;
   }
 }
+/* A long name beside an action and the account was cut to "Subcontra..." at 390 (11/29 walk); a name is never
+   ellipsized. On a phone the bar's gaps and right edge give the room back (Subcontracts fits at 390). Narrower
+   than that, with an action in the bar, the name drops as it does in AppShell on a phone; the page title still names
+   the screen. A browser without :has keeps the old cut. */
+@media (max-width: 430px) {
+  .cc-bar {
+    gap: var(--cc-space-1);
+    padding-right: var(--cc-space-2);
+  }
+}
+@media (max-width: 389px) {
+  .cc-bar:has(.cc-bar-action) .cc-bar-product {
+    display: none;
+  }
+}
 
 /* ------------------------------------------- icon controls: menu, More, Helper, bell */
 /* 48 px targets with no box: the bar's icons read as chrome, the action as the one command (Apple toolbars, M3 top
