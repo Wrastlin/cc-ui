@@ -292,7 +292,8 @@ const SEEN = "cc-helper-seen";
 /**
  * Lifts the round Helper above a bar pinned to the foot of the screen (a note bar, a bulk bar, a Save bar), so it never
  * sits on that bar's buttons (11/28 walk: a job folder's Add was under it at every scroll; specs/ui U5). Only a fixed or
- * sticky element that reaches the bottom edge counts; a sticky heading passing behind it does not move it.
+ * sticky element that reaches the bottom edge counts (within 32px: the estimate's step bar floats 8px above it); a
+ * sticky heading passing behind it does not move it.
  */
 function liftOverBars(el: HTMLElement) {
   el.style.transform = "";
@@ -305,7 +306,7 @@ function liftOverBars(el: HTMLElement) {
         const pos = getComputedStyle(e).position;
         if (pos === "fixed" || pos === "sticky") {
           const b = e.getBoundingClientRect();
-          if (b.bottom >= window.innerHeight - 2 && b.top < top) top = b.top;
+          if (b.bottom >= window.innerHeight - 32 && b.top < top) top = b.top;
           break;
         }
       }
