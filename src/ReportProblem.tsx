@@ -289,6 +289,32 @@ type Thread = { thread: string | null; status: string; messages: Message[] };
 const KEY = "cc-helper-thread";
 const SEEN = "cc-helper-seen";
 
+/**
+ * Lifts the round Helper above a bar pinned to the foot of the screen (a note bar, a bulk bar, a Save bar), so it never
+ * sits on that bar's buttons (11/28 walk: a job folder's Add was under it at every scroll; specs/ui U5). Only a fixed or
+ * sticky element that reaches the bottom edge counts; a sticky heading passing behind it does not move it.
+ */
+function liftOverBars(el: HTMLElement) {
+  el.style.transform = "";
+  const r = el.getBoundingClientRect();
+  let top = Infinity;
+  for (const [x, y] of [[r.left + 4, r.bottom - 4], [r.right - 4, r.bottom - 4], [r.left + r.width / 2, r.top + r.height / 2]]) {
+    for (const hit of document.elementsFromPoint(x, y)) {
+      if (el.contains(hit)) continue;
+      for (let e: Element | null = hit; e && e !== document.body; e = e.parentElement) {
+        const pos = getComputedStyle(e).position;
+        if (pos === "fixed" || pos === "sticky") {
+          const b = e.getBoundingClientRect();
+          if (b.bottom >= window.innerHeight - 2 && b.top < top) top = b.top;
+          break;
+        }
+      }
+      break;
+    }
+  }
+  if (top < r.bottom) el.style.transform = `translateY(${Math.round(top - r.bottom - 8)}px)`;
+}
+
 function Helper({ app, endpoint }: { app?: string; endpoint?: string }) {
   const s = useSyncExternalStore(subscribe, () => state, () => closed);
   const origin = endpoint ? new URL(endpoint, location.href).origin : location.origin;
@@ -299,6 +325,7 @@ function Helper({ app, endpoint }: { app?: string; endpoint?: string }) {
   const [error, setError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   const list = useRef<HTMLOListElement>(null);
+  const float = useRef<HTMLDivElement>(null);
   const fresh = !t.thread || t.status !== "open";
 
   const refresh = async () => {
@@ -384,11 +411,32 @@ function Helper({ app, endpoint }: { app?: string; endpoint?: string }) {
     await refresh();
   }
 
+  useEffect(() => {
+    const el = float.current;
+    if (!mounted || s.open || !el) return;
+    let frame = 0;
+    const check = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => liftOverBars(el));
+    };
+    check();
+    window.addEventListener("scroll", check, { capture: true, passive: true });
+    window.addEventListener("resize", check);
+    // A bar can open without a scroll (a selection shows a bulk bar), so it is looked for again each second too.
+    const tick = window.setInterval(check, 1000);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", check, { capture: true });
+      window.removeEventListener("resize", check);
+      window.clearInterval(tick);
+    };
+  }, [mounted, s.open]);
+
   if (!mounted) return null;
   return createPortal(
     <>
       {!s.open && (
-        <div className="cc-helper-float">
+        <div className="cc-helper-float" ref={float}>
           {unseen && (
             <button type="button" className="cc-helper-say" onClick={() => void start()}>
               {unseen.text}
