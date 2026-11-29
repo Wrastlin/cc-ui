@@ -131,19 +131,32 @@ export default function Sheet({
     [onClose],
   );
   // A refusal is drawn at the foot of the body while Save sits in the footer, so on a long form (the calendar's Add a
-  // job, 11/29) the message landed below the fold and Save looked dead. Any alert that appears is brought into view.
+  // job, 11/29) the message landed below the fold and Save looked dead; content still loading (the job's other work)
+  // can push it down after it shows. A new alert is kept in view as the body changes, until the person scrolls.
   const body = useCallback((el: HTMLElement | null) => {
     if (!el || typeof MutationObserver === "undefined") return undefined;
+    let pinned: Element | null = null;
     const watch = new MutationObserver((changes) => {
       for (const c of changes) {
         for (const n of Array.from(c.addedNodes)) {
           const at = n instanceof Element ? (n.matches("[role=alert]") ? n : n.querySelector("[role=alert]")) : null;
-          if (at) return at.scrollIntoView({ block: "nearest" });
+          if (at) pinned = at;
         }
       }
+      if (pinned?.isConnected) pinned.scrollIntoView({ block: "nearest" });
+      else pinned = null;
     });
+    const letGo = () => {
+      pinned = null;
+    };
     watch.observe(el, { childList: true, subtree: true });
-    return () => watch.disconnect();
+    el.addEventListener("wheel", letGo, { passive: true });
+    el.addEventListener("touchmove", letGo, { passive: true });
+    return () => {
+      watch.disconnect();
+      el.removeEventListener("wheel", letGo);
+      el.removeEventListener("touchmove", letGo);
+    };
   }, []);
   // React Aria's own focus return missed after a drag close of a sheet its caller unmounts
   // (time off, n64d), leaving focus on the body. Read in render, before React Aria moves
