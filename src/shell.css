@@ -20,6 +20,9 @@
   border-bottom: 1px solid var(--cc-line);
   font-family: var(--cc-font-sans);
   color: var(--cc-text);
+  /* The last item's 48px finger target (::after below) reaches 9px past a 30px avatar 8px from the edge, so every
+     page was 391 wide on a 390 iPhone and wiggled sideways. clip, not hidden: no scroll box, sticky still holds. */
+  overflow-x: clip;
   /* The bar is chrome: it must not scroll away or be pushed by page content. Sticky, so a long list never takes the
      way back and the menu off screen (Aaron 11/3, Bricks #60). */
   position: sticky;
