@@ -41,3 +41,12 @@ export const Checks: Story = {
     );
   },
 };
+
+export const Rows: Story = {
+  render: () => (
+    <div style={{ width: 288 }}>
+      <Menu row label="26323 Tom Bosman" items={items} />
+      <Menu row label="Tony & Jenni Hollander" items={items} />
+    </div>
+  ),
+};
