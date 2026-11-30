@@ -1672,15 +1672,15 @@ button.ui-countrow-hit[data-focus-visible] {
   font-weight: 400;
   line-height: 1.2;
   text-decoration: none;
-  white-space: nowrap;
+  padding-block: 6px;
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
+/* A long name wraps, never cut (11/29: "Ron Mason Drywall and Home Improve..." ran off the Crews menu at 390). */
 .ui-menu-label {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 .ui-menu-trail {
   flex: none;
