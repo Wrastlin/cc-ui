@@ -10,3 +10,10 @@
   font-size: var(--cc-fs-meta, 0.8125rem);
   line-height: 16px;
 }
+
+/* A ring on a dense card (selected, found, focused) is drawn inside the card: with a 1px margin the day cell clipped a
+   ring drawn outside it (Aaron 11/30: "item cuts off when highlighted"). */
+.cc-cal-dense .fc .fc-daygrid-event.fc-event {
+  outline-width: 2px;
+  outline-offset: -2px;
+}
