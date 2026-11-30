@@ -412,12 +412,12 @@
   overflow-wrap: anywhere;
   min-width: 0;
 }
+/* Wraps, never cut (no truncated text, Aaron 11/23): "26480-1A · Roofing · ATL Martio Construc..." on an iPad
+   beside a signed contract's owed line, 11/30. The row grows like the title's. */
 .cc-record-sub {
   font-size: var(--cc-fs-meta);
   color: var(--cc-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
   min-width: 0;
 }
 /* The subtitle is the first thing to go: the record's name matters more than
