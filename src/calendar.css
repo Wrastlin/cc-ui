@@ -1,0 +1,12 @@
+/* Dense calendar cards for FullCalendar grids. The text stays at the 13 px floor (--cc-fs-meta); the room comes from the
+   card's margin, padding and line height, the values tested clean on the production calendar 11/30. The extra `.fc` in
+   each selector lets the dense look win over an app's own card rules without !important. */
+.cc-cal-dense .fc .fc-daygrid-event {
+  margin: 1px;
+  padding: 1px var(--cc-space-1, 4px);
+}
+.cc-cal-dense .fc .fc-daygrid-event .fc-event-main,
+.cc-cal-dense .fc .fc-daygrid-event .fc-event-main * {
+  font-size: var(--cc-fs-meta, 0.8125rem);
+  line-height: 16px;
+}
