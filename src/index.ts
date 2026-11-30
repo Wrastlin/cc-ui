@@ -82,3 +82,4 @@ export { menuFor, menuSections, sectionTabs, rowTwo, SECTION_HREFS, menuLabel, i
 export type { MenuLink, MenuSection, SectionTabs } from "./menu";
 export { WIDTHS } from "./widths";
 export type { WidthName } from "./widths";
+export { CALENDAR_DENSE } from "./calendar";
