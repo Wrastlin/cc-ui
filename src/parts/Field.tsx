@@ -15,9 +15,11 @@ import {
 } from "react-aria-components";
 import { controlBox, cx, focusRing, withClass } from "./cx";
 
+export const labelText = "w-fit text-cc-meta font-medium text-cc-muted";
+
 /** A field's name. Always shown, never a placeholder in its place. */
 export function Label(props: LabelProps) {
-  return <AriaLabel {...props} className={cx("w-fit text-cc-meta font-medium text-cc-muted", props.className)} />;
+  return <AriaLabel {...props} className={cx(labelText, props.className)} />;
 }
 
 export function Description({ children, className }: { children: ReactNode; className?: string }) {
