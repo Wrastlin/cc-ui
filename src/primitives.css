@@ -1150,18 +1150,21 @@ button.ui-countrow-hit[data-focus-visible] {
 .ui-dl-row:first-child {
   border-top: none;
 }
+/* A long question beside a short answer wraps the question, never the answer: a value keeps its words whole (no
+   "Ye s" on a phone) and takes at most 60% of the row; only a single word wider than that breaks. */
 .ui-dl-label {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
   color: var(--cc-muted);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .ui-dl-value {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   margin: 0;
-  min-width: 0;
+  max-width: 60%;
   text-align: end;
   color: var(--cc-text);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .ui-dl-num {
   font-variant-numeric: tabular-nums;
@@ -1182,6 +1185,7 @@ button.ui-countrow-hit[data-focus-visible] {
 .ui-dl-long > .ui-dl-value {
   order: 3;
   flex-basis: 100%;
+  max-width: none;
   text-align: start;
 }
 
