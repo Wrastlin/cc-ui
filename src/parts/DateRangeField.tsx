@@ -89,7 +89,7 @@ export function DateRangeField({
       </FieldGroup>
       <Popover placement="bottom start">
         <Dialog className="p-3 outline-none" aria-label={label}>
-          <RangeCalendar className="w-fit" visibleDuration={{ months: narrow ? 1 : 2 }}>
+          <RangeCalendar className="w-fit" firstDayOfWeek="mon" visibleDuration={{ months: narrow ? 1 : 2 }}>
             <header className="mb-2 flex items-center gap-1">
               <AriaButton slot="previous" className={cx(fieldButton, "rounded-cc")} aria-label="Previous month">
                 <ChevronLeft size={18} aria-hidden="true" />
