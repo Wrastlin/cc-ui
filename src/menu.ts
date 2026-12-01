@@ -136,6 +136,8 @@ const SECTIONS: readonly SectionDef[] = [
     tabs: [
       { label: "Subcontracts", href: "/subcontracts", grant: "subcontracts" },
       { label: "Time", href: "/time" },
+      // Applicants by stage and their phone screens (cc-app /core/hiring, Aaron 12/1). Admins only, like Resolutions.
+      { label: "Hiring", href: "/core/hiring", grant: "admin" },
     ],
   },
   // The id stays "bricks" so /apps/bricks keeps opening it: Bricks is the warehouse taking over the shop (Aaron 11/3).
