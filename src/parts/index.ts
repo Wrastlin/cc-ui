@@ -31,4 +31,5 @@ export { Disclosure } from "./Disclosure";
 export { ProgressBar } from "./ProgressBar";
 export { Tooltip, TooltipTrigger } from "./Tooltip";
 export { DateField } from "./DateField";
+export { DateRangeField, rangeLabel, type DateRange } from "./DateRangeField";
 export { Radio, RadioGroup, type RadioGroupProps } from "./Radio";
