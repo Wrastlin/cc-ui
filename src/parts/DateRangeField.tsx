@@ -1,6 +1,5 @@
 "use client";
-// Ours, built on React Aria's DateRangePicker and RangeCalendar (Apache-2.0); the field box and popover are the adapted
-// parts beside it.
+// Ours, built on React Aria's RangeCalendar (Apache-2.0); the field box beside it is the adapted part.
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { parseDate, type CalendarDate, type DateValue } from "@internationalized/date";
@@ -9,22 +8,18 @@ import {
   Button as AriaButton,
   CalendarCell,
   CalendarGrid,
-  DateRangePicker,
-  Dialog,
   Heading,
   RangeCalendar,
   type RangeCalendarProps,
 } from "react-aria-components";
 import { cx, focusRing } from "./cx";
-import { FieldGroup, Label, fieldButton, labelText } from "./Field";
-import { Popover } from "./Popover";
-import { useNarrow } from "./useNarrow";
+import { FieldGroup, fieldButton, labelText } from "./Field";
 
 // Booked the way a flight is (Aaron 12/1: "like booking a flight"): the whole field is one tap that opens a month
 // grid, the first tap is the first day, the second tap the last day, and it closes. One month at every width (Aaron
-// 12/1: "allow it to just be one month but responsive"), as wide as the field so it stays inside a dialog; a job that
-// crosses the month end is the first tap, the next-month arrow, the last tap (React Aria keeps the first tap while
-// paging). On a desk it floats below the field and never flips up; on a phone it opens in the page (below).
+// 12/1: "allow it to just be one month but responsive"), as wide as the field and opened inside the form so it stays inside a dialog; a job
+// that crosses the month end is the first tap, the next-month arrow, the last tap (React Aria keeps the first tap
+// while paging).
 
 export type DateRange = { start: string; end: string };
 
@@ -75,13 +70,12 @@ export function DateRangeField({
   after?: ReactNode;
   className?: string;
 }) {
-  const narrow = useNarrow();
   const id = useId();
   const [open, setOpen] = useState(false);
   const month = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (open && narrow) month.current?.scrollIntoView({ block: "nearest" });
-  }, [open, narrow]);
+    if (open) month.current?.scrollIntoView({ block: "nearest" });
+  }, [open]);
   const start = toDate(value?.start);
   const end = toDate(value?.end);
   const picked = start && end ? { start, end } : null;
@@ -100,63 +94,48 @@ export function DateRangeField({
   );
   const fieldText = cx(focusRing, "flex h-full min-w-0 flex-1 cursor-default items-center gap-2 border-0 bg-transparent px-3 text-left text-cc-input text-cc-text");
 
-  // On a phone the month opens in the page under the field, full width, and pushes the fields below it down: a
-  // floating month in a bottom sheet either runs off the screen or flips up over Job name and Scope (cal review 13).
-  if (narrow) {
-    return (
-      <div className={cx("flex flex-col gap-1", className)}>
-        <span className={cx(labelText, hideLabel && "sr-only")} id={`${id}-label`}>{label}</span>
-        <div className="flex items-center gap-2">
-          {before}
-          <FieldGroup className="min-w-0 flex-1">
-            <AriaButton className={fieldText} aria-expanded={open} aria-labelledby={`${id}-label ${id}-value`} onPress={() => setOpen((o) => !o)}>
-              <span id={`${id}-value`} className="contents">{shown}</span>
-            </AriaButton>
-          </FieldGroup>
-          {after}
-        </div>
-        {open ? (
-          <div ref={month} className="mt-1 rounded-cc-lg border border-solid border-cc-line bg-cc-bg p-3">
-            <Month
-              {...limits}
-              label={label}
-              value={picked}
-              onChange={(r) => {
-                onChange({ start: r.start.toString(), end: r.end.toString() });
-                setOpen(false);
-              }}
-            />
-          </div>
-        ) : null}
-      </div>
-    );
-  }
-
+  // The month opens in the form under the field, full width, and pushes the fields below it down, at every width: a
+  // floating month either hangs past the bottom of the dialog (desk, cal review 13 round 2) or runs off a phone's
+  // sheet and flips up over Job name and Scope.
   return (
-    <DateRangePicker
-      {...limits}
-      value={picked}
-      onChange={(r) => onChange(r ? { start: r.start.toString(), end: r.end.toString() } : null)}
-      className={cx("flex flex-col gap-1", className)}
-    >
-      <Label className={hideLabel ? "sr-only" : undefined}>{label}</Label>
+    <div className={cx("flex flex-col gap-1", className)}>
+      <span className={cx(labelText, hideLabel && "sr-only")} id={`${id}-label`}>{label}</span>
       <div className="flex items-center gap-2">
         {before}
         <FieldGroup className="min-w-0 flex-1">
-          <AriaButton className={fieldText}>{shown}</AriaButton>
+          <AriaButton className={fieldText} aria-expanded={open} aria-labelledby={`${id}-label ${id}-value`} onPress={() => setOpen((o) => !o)}>
+            <span id={`${id}-value`} className="contents">{shown}</span>
+          </AriaButton>
         </FieldGroup>
         {after}
       </div>
-      <Popover placement="bottom start" shouldFlip={false} className="w-(--trigger-width) min-w-80">
-        <Dialog className="p-3 outline-none" aria-label={label}>
-          <Month />
-        </Dialog>
-      </Popover>
-    </DateRangePicker>
+      {open ? (
+        <div
+          ref={month}
+          className="mt-1 rounded-cc-lg border border-solid border-cc-line bg-cc-bg p-3"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              e.stopPropagation();
+              setOpen(false);
+            }
+          }}
+        >
+          <Month
+            {...limits}
+            label={label}
+            value={picked}
+            onChange={(r) => {
+              onChange({ start: r.start.toString(), end: r.end.toString() });
+              setOpen(false);
+            }}
+          />
+        </div>
+      ) : null}
+    </div>
   );
 }
 
-/** The month itself: inside the picker it takes the picker's value; on its own (the phone) it takes its own. */
+/** The month itself. */
 function Month(props: Omit<RangeCalendarProps<DateValue>, "className" | "children"> & { label?: string }) {
   const { label, ...rest } = props;
   return (
