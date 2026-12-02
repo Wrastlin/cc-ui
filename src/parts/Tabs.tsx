@@ -53,11 +53,14 @@ export function TabPanel(props: TabPanelProps) {
 export interface SegmentedOption {
   id: Key;
   label: ReactNode;
+  /** How many records the view holds, set over its label. */
+  count?: number;
 }
 
 /**
  * Two to four views of the same list (Rotation / History, Incomplete / Completed): a pale track, the current one white
- * with navy words. One is always picked.
+ * with navy words. One is always picked. With counts it holds up to five, each count over a one-word label, so every
+ * stage of a short process shows on a phone without scrolling tabs (Breezy's and Workable's mobile pipelines).
  */
 export function Segmented({
   label,
@@ -73,6 +76,7 @@ export function Segmented({
   onChange: (id: Key) => void;
   className?: string;
 }) {
+  const counted = options.some((o) => o.count != null);
   return (
     <ToggleButtonGroup
       aria-label={label}
@@ -91,10 +95,18 @@ export function Segmented({
           id={o.id}
           className={cx(
             focusRing,
-            "flex min-h-12 flex-1 cursor-default items-center justify-center gap-2 rounded-cc border-0 bg-transparent px-3 text-cc-body font-medium text-cc-muted data-hovered:text-cc-text data-selected:bg-cc-bg data-selected:font-semibold data-selected:text-cc-accent data-selected:shadow-cc-edge",
+            "flex min-h-12 min-w-0 flex-1 cursor-default items-center justify-center rounded-cc border-0 bg-transparent text-cc-body font-medium text-cc-muted data-hovered:text-cc-text data-selected:bg-cc-bg data-selected:font-semibold data-selected:text-cc-accent data-selected:shadow-cc-edge",
+            counted ? "flex-col gap-0 px-1 py-1.5" : "gap-2 px-3",
           )}
         >
-          {o.label}
+          {counted ? (
+            <>
+              <span className="text-cc-body font-semibold tabular-nums">{o.count ?? 0}</span>
+              <span className="text-cc-meta leading-tight">{o.label}</span>
+            </>
+          ) : (
+            o.label
+          )}
         </ToggleButton>
       ))}
     </ToggleButtonGroup>

@@ -47,6 +47,9 @@ export interface TableProps<T extends { id: Key }> {
   onSelectionChange?: (keys: Selection) => void;
   /** What the table says with no rows. */
   emptyText?: string;
+  /** On a phone, one line under the row's name in place of the label and value stack (a list of people: role, years,
+   * date), so a row stays one glance tall the way Linear's and Workable's mobile lists read. */
+  phoneLine?: (row: T) => ReactNode;
   className?: string;
 }
 
@@ -62,7 +65,7 @@ function value<T extends { id: Key }>(col: TableColumn<T>, row: T): ReactNode {
  */
 export function Table<T extends { id: Key }>(props: TableProps<T>) {
   const narrow = useNarrow();
-  const { columns, rows, onRowAction, emptyText = "None", className } = props;
+  const { columns, rows, onRowAction, emptyText = "None", className, phoneLine } = props;
   const head = columns.find((c) => c.isRowHeader) ?? columns[0];
 
   if (narrow) {
@@ -88,6 +91,9 @@ export function Table<T extends { id: Key }>(props: TableProps<T>) {
           >
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <span className="text-cc-body font-semibold text-cc-text">{value(head, row)}</span>
+              {phoneLine ? (
+                <span className="text-cc-meta text-cc-muted">{phoneLine(row)}</span>
+              ) : (
               <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
                 {/* A blank value is left off the phone stack: a label with nothing beside it reads as a broken row. */}
                 {columns
@@ -101,6 +107,7 @@ export function Table<T extends { id: Key }>(props: TableProps<T>) {
                     </div>
                   ))}
               </dl>
+              )}
             </div>
             {onRowAction && <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-cc-muted" />}
           </GridListItem>

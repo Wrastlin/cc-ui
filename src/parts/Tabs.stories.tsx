@@ -23,3 +23,24 @@ export const SegmentedControl: Story = {
     return <Segmented label="Show" value={v} onChange={setV} options={[{ id: "open", label: "Open" }, { id: "done", label: "Received" }]} />;
   },
 };
+export const SegmentedWithCounts: Story = {
+  render: () => {
+    const [v, setV] = useState<Key>("applied");
+    return (
+      <div style={{ maxWidth: 358 }}>
+        <Segmented
+          label="Status"
+          value={v}
+          onChange={setV}
+          options={[
+            { id: "applied", label: "Applied", count: 4 },
+            { id: "interview", label: "Interview", count: 1 },
+            { id: "offer", label: "Offer", count: 0 },
+            { id: "accepted", label: "Accepted", count: 2 },
+            { id: "declined", label: "Declined", count: 7 },
+          ]}
+        />
+      </div>
+    );
+  },
+};
