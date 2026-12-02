@@ -1573,7 +1573,7 @@ button.ui-countrow-hit[data-focus-visible] {
 .ui-sheet-head {
   flex: 0 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--cc-space-2);
   margin: 0 -8px 10px;
@@ -1588,6 +1588,24 @@ button.ui-countrow-hit[data-focus-visible] {
 }
 .ui-sheet-top-primary {
   justify-self: end;
+}
+/* A phone sheet's bar holds words, not boxes (Apple's Cancel and Done; Aaron 12/2 phone shot: two boxed buttons ran over
+   the title). Cancel is plain navy words, the primary is bold navy words; a disabled one dims. The title takes the room
+   left and wraps rather than being cut. */
+.ui-sheet-head .ui-sheet-top-act > .ui-btn {
+  min-height: 44px;
+  padding: 0 var(--cc-space-2);
+  border-color: transparent;
+  background: transparent;
+  color: var(--cc-accent);
+  font-weight: 500;
+}
+.ui-sheet-head .ui-sheet-top-primary > .ui-btn {
+  font-weight: 650;
+}
+.ui-sheet-head .ui-sheet-top-act > .ui-btn:disabled,
+.ui-sheet-head .ui-sheet-top-act > .ui-btn[data-disabled] {
+  color: var(--cc-muted);
 }
 .ui-sheet-desk-acts {
   display: none;
