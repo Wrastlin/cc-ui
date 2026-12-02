@@ -87,7 +87,13 @@ export function Segmented({
         const next = [...keys][0];
         if (next !== undefined) onChange(next);
       }}
-      className={cx("flex gap-1 rounded-cc-lg bg-cc-panel-2 p-1", className)}
+      // With counts the segments are a grid: five across a phone, and when the largest text sizes leave no room for five
+      // whole words, they drop to rows of three instead of running into each other (P10, P20 at xxxLarge).
+      className={cx(
+        "gap-1 rounded-cc-lg bg-cc-panel-2 p-1",
+        counted ? "grid grid-cols-[repeat(auto-fit,minmax(4rem,1fr))]" : "flex",
+        className,
+      )}
     >
       {options.map((o) => (
         <ToggleButton
