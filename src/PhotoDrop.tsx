@@ -31,10 +31,16 @@ export function PhotoAdd({
   label,
   onAdd,
   maxBytes,
+  addLabel = "Add photos",
+  single = false,
 }: {
   label: string;
   onAdd: (files: File[]) => void;
   maxBytes?: number;
+  /** The button's words, when a step has two photo groups (work photos and a resume photo). */
+  addLabel?: string;
+  /** One photo only: the picker takes one file. */
+  single?: boolean;
 }) {
   const [refused, setRefused] = useState<string[]>([]);
 
@@ -47,7 +53,7 @@ export function PhotoAdd({
       else ok.push(f);
     }
     setRefused(no);
-    if (ok.length) onAdd(ok);
+    if (ok.length) onAdd(single ? ok.slice(0, 1) : ok);
   }
 
   async function dropped(e: DropEvent) {
@@ -58,13 +64,13 @@ export function PhotoAdd({
   return (
     <>
       <DropZone className="ui-photodrop-zone" aria-label={`Drop photos for ${label}`} onDrop={(e) => void dropped(e)}>
-        <FileTrigger acceptedFileTypes={PHOTO_ACCEPT} allowsMultiple onSelect={(list) => list && take(Array.from(list))}>
+        <FileTrigger acceptedFileTypes={PHOTO_ACCEPT} allowsMultiple={!single} onSelect={(list) => list && take(Array.from(list))}>
           <Button variant="secondary" icon={<ImagePlus size={18} aria-hidden />}>
-            Add photos
+            {addLabel}
           </Button>
         </FileTrigger>
         <span className="ui-photodrop-drop" aria-hidden>
-          or drop them here
+          {single ? "or drop it here" : "or drop them here"}
         </span>
       </DropZone>
       {refused.length ? (
@@ -86,8 +92,14 @@ export default function PhotoDrop({
   onAdd,
   onRemove,
   maxBytes,
+  addLabel,
+  max,
 }: {
   label: string;
+  /** The button's words; "Add photos" when not given. */
+  addLabel?: string;
+  /** The most photos the group takes; the button goes away once it is full. */
+  max?: number;
   photos: readonly PhotoItem[];
   /** The accepted files, in the order picked. Shrink each with shrinkPhoto before sending. */
   onAdd: (files: File[]) => void;
@@ -100,11 +112,11 @@ export default function PhotoDrop({
     <div className="ui-photodrop" role="group" aria-labelledby={`${id}-l`}>
       <span id={`${id}-l`} className="ui-photodrop-label">
         {label}
-        {n ? <span className="ui-photodrop-count">{` ${n.toLocaleString("en-US")}`}</span> : null}
+        {n && max !== 1 ? <span className="ui-photodrop-count">{` ${n.toLocaleString("en-US")}`}</span> : null}
       </span>
-      <PhotoAdd label={label} onAdd={onAdd} maxBytes={maxBytes} />
+      {(max === undefined || n < max) && <PhotoAdd label={label} onAdd={onAdd} maxBytes={maxBytes} addLabel={addLabel} single={max === 1} />}
       {n ? (
-        <ul className="ui-photodrop-list" aria-label={`${label}, ${n} photos`}>
+        <ul className="ui-photodrop-list" aria-label={`${label}, ${n === 1 ? "1 photo" : `${n} photos`}`}>
           {photos.map((p) => (
             <li key={p.id} className="ui-photodrop-row">
               <img src={p.url} alt="" width={40} height={40} className="ui-photodrop-thumb" />
