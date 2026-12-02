@@ -2,7 +2,7 @@
 // Adapted from Adobe's React Aria Tailwind starter (react-spectrum/starters/tailwind), Apache-2.0: LICENSES/.
 // The phone layout (each row a stack of label and value) follows Untitled UI's table on small screens: MIT, LICENSES/.
 
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import {
   Cell,
@@ -83,20 +83,26 @@ export function Table<T extends { id: Key }>(props: TableProps<T>) {
             textValue={String(value(head, row))}
             className={cx(
               focusRingInset,
-              "flex cursor-default flex-col gap-1 border-b border-solid border-cc-line px-4 py-3 last:border-b-0 data-hovered:bg-cc-hover data-pressed:bg-cc-selected data-selected:bg-cc-selected",
+              "flex cursor-default items-center gap-3 border-b border-solid border-cc-line px-4 py-3 last:border-b-0 data-hovered:bg-cc-hover data-pressed:bg-cc-selected data-selected:bg-cc-selected",
             )}
           >
-            <span className="text-cc-body font-semibold text-cc-text">{value(head, row)}</span>
-            <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-              {columns
-                .filter((c) => c !== head && !c.hideOnPhone)
-                .map((c) => (
-                  <div key={c.id} className="contents">
-                    <dt className="text-cc-meta text-cc-muted">{c.label}</dt>
-                    <dd className="m-0 text-cc-body text-cc-text tabular-nums">{value(c, row)}</dd>
-                  </div>
-                ))}
-            </dl>
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <span className="text-cc-body font-semibold text-cc-text">{value(head, row)}</span>
+              <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                {/* A blank value is left off the phone stack: a label with nothing beside it reads as a broken row. */}
+                {columns
+                  .filter((c) => c !== head && !c.hideOnPhone)
+                  .map((c) => [c, value(c, row)] as const)
+                  .filter(([, v]) => v !== "" && v != null)
+                  .map(([c, v]) => (
+                    <div key={c.id} className="contents">
+                      <dt className="text-cc-meta text-cc-muted">{c.label}</dt>
+                      <dd className="m-0 text-cc-body text-cc-text tabular-nums">{v}</dd>
+                    </div>
+                  ))}
+              </dl>
+            </div>
+            {onRowAction && <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-cc-muted" />}
           </GridListItem>
         )}
       </GridList>
