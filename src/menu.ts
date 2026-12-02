@@ -136,8 +136,15 @@ const SECTIONS: readonly SectionDef[] = [
     tabs: [
       { label: "Subcontracts", href: "/subcontracts", grant: "subcontracts" },
       { label: "Time", href: "/time" },
-      // Applicants by stage and their phone screens (cc-app /core/hiring, Aaron 12/1). Admins only, like Resolutions.
-      { label: "Hiring", href: "/core/hiring", grant: "admin" },
+    ],
+  },
+  // Hiring is its own section (UX audit 12/2): Candidates and Application forms are standing tasks, the forms needed even
+  // with no one applying. Admins only, like Resolutions; an applicant's page stays under Candidates.
+  {
+    id: "hiring", title: "Hiring", home: "/core/hiring",
+    tabs: [
+      { label: "Candidates", href: "/core/hiring", grant: "admin" },
+      { label: "Application forms", href: "/core/hiring/forms", grant: "admin" },
     ],
   },
   // The id stays "bricks" so /apps/bricks keeps opening it: Bricks is the warehouse taking over the shop (Aaron 11/3).

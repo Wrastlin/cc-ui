@@ -20,7 +20,7 @@ const ICON: Record<string, LucideIcon> = {
   "/admin": ClipboardCheck, "/canvass": MapPin, "/inspection-rotation": RotateCw, "/subcontracts": FilePen,
   "/inventory/buy": Package, "/inventory/shop": QrCode, "/inventory/shop/print": Printer, "/estimating/queue": Calculator, "/commercial": Ruler,
   "/panels": Layers, "/sim": Gamepad2, "/bricks": Store, "/library/index.html": GraduationCap, "/record": Mic,
-  "/apps": LayoutGrid, "/whiteboard": Presentation, "/drone": Plane, "/admin/resolutions": Gavel, "/admin/drive": HardDrive, "/core/hiring": UserPlus,
+  "/apps": LayoutGrid, "/whiteboard": Presentation, "/drone": Plane, "/admin/resolutions": Gavel, "/admin/drive": HardDrive, "/core/hiring": UserPlus, "/core/hiring/forms": ClipboardList,
   "/core/estimating": Calculator, "/core/estimating?p=residential": Home, "/core/estimating?p=insurance": ShieldCheck,
   "/core/estimating?p=commercial": Building2, "/core/estimating?p=plan_bid": FileStack,
 };
