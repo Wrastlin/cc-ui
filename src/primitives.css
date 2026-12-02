@@ -1198,6 +1198,22 @@ button.ui-countrow-hit[data-focus-visible] {
   max-width: none;
   text-align: start;
 }
+/* At the largest text size a phone row is under 320 px: a value beside its label broke mid-word ("applicant@example.c
+   om"), so every row reads as the long kind, label over value. */
+.ui-dl {
+  container-type: inline-size;
+}
+@container (max-width: 320px) {
+  .ui-dl-row {
+    flex-wrap: wrap;
+  }
+  .ui-dl-row > .ui-dl-value {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+    text-align: start;
+  }
+}
 
 /* ---- NumberText and MoneyText ---- */
 .ui-num {
