@@ -245,7 +245,9 @@ export function menuLabel(path: string): string | null {
 /** A link lights for the pages under it too, unless a longer link owns them. */
 export function isCurrent(href: string, path: string): boolean {
   const under = (h: string) => path === h || path.startsWith(`${h}/`);
-  return under(href) && !ALL.some(([, h]) => h.length > href.length && h.startsWith(`${href}/`) && under(h));
+  // Section tabs count too: Hiring's Application forms (/core/hiring/forms) owns its pages, so Candidates does not light there.
+  const longer = [...ALL.map(([, h]) => h), ...SECTIONS.flatMap((s) => s.tabs.map((t) => t.href.split("?")[0]))];
+  return under(href) && !longer.some((h) => h.length > href.length && h.startsWith(`${href}/`) && under(h));
 }
 
 /** The fold is kept in this browser under one key, so it holds as you cross from one app to the next. */
