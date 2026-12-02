@@ -112,7 +112,8 @@ const SECTIONS: readonly SectionDef[] = [
     id: "production", title: "Production", home: "/core/production/calendar", views: true,
     tabs: [
       { label: "Calendar", href: "/core/production/calendar", grant: "production" },
-      { label: "Queue", href: "/core/production/queue", grant: "production", owns: ["/core/production/work-orders"] },
+      // The Work list's address, kept; its job pages and work orders light it too.
+      { label: "Queue", href: "/core/production", grant: "production" },
       {
         label: "Settings", href: "/core/production/settings", grant: "admin",
         owns: ["/core/production/people", "/core/production/crews", "/core/production/steps", "/core/production/work-orders/presets"],
@@ -252,8 +253,8 @@ export function menuLabel(path: string): string | null {
 /** A link lights for the pages under it too, unless a longer link owns them. */
 export function isCurrent(href: string, path: string): boolean {
   const under = (h: string) => path === h || path.startsWith(`${h}/`);
-  // Every path a link answers for, longest first, so the closest owner wins (Settings owns work-orders/presets, Queue
-  // owns the rest of work-orders).
+  // Every path a link answers for; the longest match wins (Settings owns work-orders/presets, Queue the rest of
+  // /core/production, Calendar its own).
   const own = href.split("?")[0];
   const claims: [string, string][] = [
     [own, own],

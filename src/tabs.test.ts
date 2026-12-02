@@ -23,13 +23,13 @@ test("Production: Calendar, Queue and Settings head every Production page, its j
   const lit = (path: string) => rowTwo(admin, path)?.tabs.filter((t) => t.current).map((t) => t.label);
   assert.deepEqual(rowTwo(admin, "/core/production/calendar")?.tabs.map((t) => t.label), ["Calendar", "Queue", "Settings"]);
   assert.deepEqual(lit("/core/production/calendar/digest"), ["Calendar"]);
-  assert.deepEqual(lit("/core/production/queue"), ["Queue"]);
+  assert.deepEqual(lit("/core/production"), ["Queue"]);
   assert.deepEqual(lit("/core/production/work-orders/abc"), ["Queue"]);
   assert.deepEqual(lit("/core/production/people/abc"), ["Settings"]);
   assert.deepEqual(lit("/core/production/crews"), ["Settings"]);
   assert.deepEqual(lit("/core/production/work-orders/presets/p1"), ["Settings"]);
-  assert.deepEqual(lit("/core/production/22-1215"), []);
-  assert.deepEqual(rowTwo(["production"], "/core/production/queue")?.tabs.map((t) => t.label), ["Calendar", "Queue"]);
+  assert.deepEqual(lit("/core/production/22-1215"), ["Queue"]);
+  assert.deepEqual(rowTwo(["production"], "/core/production")?.tabs.map((t) => t.label), ["Calendar", "Queue"]);
   assert.equal(isCurrent("/apps", "/apps"), true);
   assert.equal(isCurrent("/time", "/core/hiring"), false);
 });
