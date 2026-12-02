@@ -40,3 +40,19 @@ export const Sortable: Story = {
 export const Empty: Story = {
   render: () => <Table<Line> aria-label="Empty lines" columns={[{ id: "item", label: "Item", isRowHeader: true }]} rows={[]} emptyText="No material lines" />,
 };
+export const PhoneLine: Story = {
+  render: () => (
+    <Table<Line>
+      aria-label="Lines"
+      columns={[
+        { id: "item", label: "Item", isRowHeader: true },
+        { id: "qty", label: "Qty", align: "end" },
+        { id: "unit", label: "Unit" },
+        { id: "trade", label: "Trade" },
+      ]}
+      rows={lines}
+      onRowAction={() => {}}
+      phoneLine={(l) => [l.trade, `${l.qty} ${l.unit}`].join(" · ")}
+    />
+  ),
+};
