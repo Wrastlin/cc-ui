@@ -129,6 +129,17 @@
     display: none;
   }
 }
+/* Under 350 (an iPhone at its largest text sizes is about 289 across) the bar's targets step from 48 to Apple's 44 and
+   the gaps close, or the avatar ran 18 px off the right edge on every page (12/2). */
+@media (max-width: 349px) {
+  .cc-bar {
+    gap: 0;
+  }
+  .cc-bar .cc-bar-icon {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 
 /* ------------------------------------------- icon controls: menu, More, Helper, bell */
 /* 48 px targets with no box: the bar's icons read as chrome, the action as the one command (Apple toolbars, M3 top
