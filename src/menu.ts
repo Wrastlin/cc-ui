@@ -90,7 +90,8 @@ export function menuFor(apps: readonly string[]): { main: MenuLink[]; more: Menu
  * A section's heading opens its home; its tabs are the kinds of work inside it; `under` is every path it owns, so a
  * tool reached from a row (the queue, the roof markup) still shows its section's tabs.
  */
-export type SectionTab = { label: string; href: string; grant?: string };
+/** `owns`: other paths this tab lights on, when they are its pages but not under its address (Production Settings). */
+export type SectionTab = { label: string; href: string; grant?: string; owns?: readonly string[] };
 export type MenuSection = { id: string; title: string; href: string; links: MenuLink[] };
 export type SectionTabs = {
   section: MenuSection;
@@ -105,10 +106,23 @@ type SectionDef = { id: string; title: string; home: string; tabs: readonly Sect
 // components as they were built"). Order follows outputs/end-app/APP-MAP.md: daily work, operations, the rest. No
 // heading holds one link, and nothing is off the menu; each tool moved, none removed.
 const SECTIONS: readonly SectionDef[] = [
+  // Three destinations, the same header on every Production page and its job and person pages (Aaron 12/2): the
+  // calendar, the queue (the ordered line and every open job), and one admin place for people, crews and setup.
+  {
+    id: "production", title: "Production", home: "/core/production/calendar", views: true,
+    tabs: [
+      { label: "Calendar", href: "/core/production/calendar", grant: "production" },
+      { label: "Queue", href: "/core/production/queue", grant: "production", owns: ["/core/production/work-orders"] },
+      {
+        label: "Settings", href: "/core/production/settings", grant: "admin",
+        owns: ["/core/production/people", "/core/production/crews", "/core/production/steps", "/core/production/work-orders/presets"],
+      },
+    ],
+    under: ["/production", "/core/production"],
+  },
   {
     id: "jobs", title: "Jobs", home: "/apps/jobs",
     tabs: [
-      { label: "Production", href: "/production", grant: "production" },
       { label: "Job folders", href: "/folders", grant: "production" },
       // Each job's money from every system side by side; "checks" is added by cc-app for the people who see job dollars.
       { label: "Checks", href: "/checks", grant: "checks" },
@@ -203,7 +217,7 @@ export function sectionTabs(apps: readonly string[], path: string, search = ""):
     const [p, query] = href.split("?");
     const current = query
       ? path === p && [...new URLSearchParams(query)].every(([k, v]) => q.get(k) === v)
-      : under(p, path);
+      : isCurrent(href, path);
     return { label, href, current };
   });
   return { section, tabs, views: def.views === true };
@@ -238,7 +252,23 @@ export function menuLabel(path: string): string | null {
 /** A link lights for the pages under it too, unless a longer link owns them. */
 export function isCurrent(href: string, path: string): boolean {
   const under = (h: string) => path === h || path.startsWith(`${h}/`);
-  return under(href) && !ALL.some(([, h]) => h.length > href.length && h.startsWith(`${href}/`) && under(h));
+  // Every path a link answers for, longest first, so the closest owner wins (Settings owns work-orders/presets, Queue
+  // owns the rest of work-orders).
+  const own = href.split("?")[0];
+  const claims: [string, string][] = [
+    [own, own],
+    ...ALL.map(([, h]) => [h, h] as [string, string]),
+    ...SECTIONS.flatMap((s) => s.tabs.flatMap((t) => [t.href.split("?")[0], ...(t.owns ?? [])].map((o) => [t.href.split("?")[0], o] as [string, string]))),
+  ];
+  let best: string | null = null;
+  let len = -1;
+  for (const [owner, p] of claims) {
+    if (under(p) && p.length > len) {
+      best = owner;
+      len = p.length;
+    }
+  }
+  return best === own;
 }
 
 /** The fold is kept in this browser under one key, so it holds as you cross from one app to the next. */
