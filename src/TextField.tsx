@@ -24,6 +24,8 @@ type TextFieldProps = {
   name?: string;
   maxLength?: number;
   inputMode?: HTMLAttributes<HTMLInputElement>["inputMode"];
+  /** The browser's autofill token ("name", "tel", "email", "address-level2"): a phone fills the field in one tap. */
+  autoComplete?: string;
   min?: number | string;
   max?: number | string;
   step?: number;
@@ -46,6 +48,7 @@ export default function TextField({
   name,
   maxLength,
   inputMode,
+  autoComplete,
   min,
   max,
   step,
@@ -69,6 +72,7 @@ export default function TextField({
       isDisabled={isDisabled}
       isInvalid={invalid}
       autoFocus={autoFocus}
+      autoComplete={autoComplete}
       validationBehavior="aria"
       className={["ui-field", invalid ? "ui-field-err" : "", className ?? ""]
         .filter(Boolean)
