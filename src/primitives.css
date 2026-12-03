@@ -638,8 +638,12 @@ button.ui-countrow-hit[data-focus-visible] {
   z-index: 4200;
   width: min(480px, calc(100vw - 2 * var(--cc-space-4)));
   outline: none;
+  pointer-events: none;
 }
+/* The toast sits over the page for about 6 s; only Undo and Dismiss take a tap, so a link under its text (a group's
+   Show at 393, review 12/3) still works through it. Keyboard reach is unchanged: F6 lands on the region. */
 .ui-toast {
+  pointer-events: none;
   display: flex;
   align-items: center;
   gap: var(--cc-space-2);
@@ -676,6 +680,7 @@ button.ui-countrow-hit[data-focus-visible] {
   color: #ffffff;
   font: 600 var(--cc-fs-body) / 1 var(--cc-font-sans);
   cursor: pointer;
+  pointer-events: auto;
 }
 .ui-toast-close {
   padding: 0;
