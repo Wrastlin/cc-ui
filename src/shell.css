@@ -559,8 +559,11 @@
   display: none;
 }
 /* Room under the last line so the page scrolls clear of the round Helper (specs/ui U5; 11/28 sweep: on 10 pages the
-   last control sat under it with no way to scroll it out). */
-html:not([data-helper="bar"]) body:has(.cc-helper-float) {
+   last control sat under it with no way to scroll it out). In the suite's shell the room goes inside the page body,
+   which already fills the screen under the bar: on <body> it was added below that, so every short phone page scrolled
+   by 84 px with nothing to show (cal-phone-scroll-1, 12/3). */
+html:not([data-helper="bar"]) body:has(.cc-helper-float):not(:has(.sh)),
+html:not([data-helper="bar"]) body:has(.cc-helper-float) .sh-body {
   padding-bottom: calc(84px + env(safe-area-inset-bottom));
 }
 .cc-report[data-hovered],
