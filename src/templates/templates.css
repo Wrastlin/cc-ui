@@ -1,5 +1,5 @@
 /*
- * cc-ui page templates (gap 3c): ReviewPage and WorklistPage. Same anatomy as cc-app's app/(core)/_templates: identity
+ * cc-ui page templates (gap 3c): ListPage, ReviewPage and WorklistPage. Same anatomy as cc-app's app/(core)/_templates: identity
  * row (h1 and its one command), then the body. Widths: phone under 720 (useNarrow), the jump list from 720, the
  * original beside the lines from 1024 (WIDTHS desk). Content stops widening at 1280.
  */
@@ -35,6 +35,27 @@
 }
 .ui-tpl-body {
   min-width: 0;
+}
+
+/* ListPage */
+.ui-tpl-list .ui-tpl-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cc-space-5, 24px);
+}
+.ui-tpl-group-title {
+  display: flex;
+  align-items: center;
+  gap: var(--cc-space-2);
+  margin: 0 0 var(--cc-space-2);
+  font-size: var(--cc-fs-section, 1rem);
+  font-weight: 600;
+  color: var(--cc-text);
+}
+.ui-tpl-group-count {
+  font-weight: 400;
+  color: var(--cc-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ReviewPage */
