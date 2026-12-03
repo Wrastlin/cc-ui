@@ -37,11 +37,9 @@
   min-width: 0;
 }
 
-/* ListPage */
-.ui-tpl-list .ui-tpl-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--cc-space-5, 24px);
+/* ListPage, and ListGroup wherever a template's body holds one (a record's contracts under its facts) */
+.ui-tpl-group:not(:first-child) {
+  margin-top: var(--cc-space-5);
 }
 .ui-tpl-group-title {
   display: flex;
