@@ -306,7 +306,9 @@ function liftOverBars(el: HTMLElement) {
         const pos = getComputedStyle(e).position;
         if (pos === "fixed" || pos === "sticky") {
           const b = e.getBoundingClientRect();
-          if (b.bottom >= window.innerHeight - 32 && b.top < top) top = b.top;
+          // A bar is short: a side panel or the desk calendar's sticky column also reaches the foot, and lifting over
+          // one put the Helper on the calendar's menu or above the screen (12/3, 1440).
+          if (b.bottom >= window.innerHeight - 32 && b.height <= window.innerHeight * 0.3 && b.top < top) top = b.top;
           break;
         }
       }
