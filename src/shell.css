@@ -461,6 +461,31 @@
   color: var(--cc-danger);
 }
 
+/* ---------------------------------------------------------------- status */
+.cc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--cc-fs-caption);
+  color: var(--cc-muted);
+  white-space: nowrap;
+}
+.cc-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cc-faint);
+  flex: 0 0 auto;
+}
+.cc-status-good { color: var(--cc-good); }
+.cc-status-good::before { background: var(--cc-good); }
+.cc-status-warn { color: var(--cc-warn); }
+.cc-status-warn::before { background: var(--cc-warn); }
+.cc-status-danger { color: var(--cc-danger); }
+.cc-status-danger::before { background: var(--cc-danger); }
+.cc-status-accent::before { background: var(--cc-accent); }
+
 /* ----------------------------------------------------------------- focus */
 /* Rule 7: tab through the screen and focus never disappears. */
 .cc-bar :focus-visible,
