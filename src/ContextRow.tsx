@@ -100,6 +100,14 @@ export function Chip({ tone = "neutral", children }: { tone?: ChipTone; children
   return <span className={`cc-chip cc-chip-${tone}`}>{children}</span>;
 }
 
+/**
+ * A light and its word, for a state read down a list at a glance (Aaron 12/3, crews: "a little notification, green
+ * light for people who have portal access versus still needs it"). The word carries the meaning; the dot is the glance.
+ */
+export function Status({ tone = "neutral", children }: { tone?: ChipTone; children: ReactNode }) {
+  return <span className={`cc-status cc-status-${tone}`}>{children}</span>;
+}
+
 export type Crumb = {
   label: string;
   /** Omit on the last crumb: it is the screen you are on. */

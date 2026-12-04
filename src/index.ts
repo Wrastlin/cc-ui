@@ -21,7 +21,7 @@ export { AccountButton, initialsFromEmail } from "./AccountButton";
 export type { AccountItem } from "./AccountButton";
 export { ReportButton, HelperInBar, openReport, noteTrail } from "./ReportProblem";
 
-export { TabRow, SectionTabRow, RecordRow, Chip, Breadcrumbs } from "./ContextRow";
+export { TabRow, SectionTabRow, RecordRow, Chip, Status, Breadcrumbs } from "./ContextRow";
 export type { Tab, ChipTone, Crumb } from "./ContextRow";
 
 export { default as Button } from "./Button";
