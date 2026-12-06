@@ -784,6 +784,29 @@ html:not([data-helper="bar"]) body:has(.cc-helper-float) .sh-body {
     height: var(--cc-tap);
   }
 }
+/* A finger also gets the box itself, not only the ::after: the crew Hours gate (and any audit, screen reader or
+   test) measures the element, and read 27, 23 and 30 px on a phone (Aaron 11/30, "99% mobile for the guys"). The
+   boxes grow to --cc-tap inside the 52 px bar, so the bar is no taller and the logo, name and circle look the same. */
+@media (pointer: coarse) {
+  .cc-bar .cc-bar-logo {
+    min-width: var(--cc-tap);
+    min-height: var(--cc-tap);
+    justify-content: center;
+  }
+  .cc-bar .cc-bar-product {
+    display: inline-block;
+    line-height: var(--cc-tap);
+    min-height: var(--cc-tap);
+    min-width: max(7ch, var(--cc-tap));
+  }
+  /* The circle stays 30 px: it is painted in the content box and the padding around it is the rest of the target. */
+  .cc-bar .cc-avatar {
+    width: var(--cc-tap);
+    height: var(--cc-tap);
+    padding: calc((var(--cc-tap) - 30px) / 2);
+    background-clip: content-box;
+  }
+}
 
 /* The Helper (ReportProblem.tsx, Aaron 11/23 "always present ... like clippy"): a round button in the lower right of
    every page, its newest answer as a speech bubble beside it, and a panel docked in that corner that leaves the page
