@@ -1352,6 +1352,10 @@ button.ui-countrow-hit[data-focus-visible] {
 .ui-listrow {
   outline: none;
 }
+/* ListRow tint: a row that stands for a keyed color (a crew) takes the key's fill. Before the hover rule so hover wins. */
+.ui-listrow.ui-listrow-tinted {
+  background: var(--ui-listrow-tint);
+}
 /* A row with nothing assigned yet (a job with no crew): page fill and a dashed edge, the open-slot look, so it never
    reads as a heading or a filled row beside tinted ones. */
 .ui-listrow.ui-listrow-open {
