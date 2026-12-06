@@ -17,6 +17,17 @@ export const Short: Story = {
   ),
 };
 
+/** Tinted: each row takes its crew's key fill (the calendar's phone List); hover still lights the row. */
+export const Tinted: Story = {
+  render: () => (
+    <RowList label="Jobs" paging="short">
+      <ListRow id="c" textValue="Sample Cedar" tint="color-mix(in srgb, var(--cc-good) 22%, var(--cc-bg))" onAction={fn()}>Sample Cedar</ListRow>
+      <ListRow id="f" textValue="Sample Fir" tint="color-mix(in srgb, var(--cc-logo-blue) 22%, var(--cc-bg))" onAction={fn()}>Sample Fir</ListRow>
+      <ListRow id="n" textValue="Sample Yew" className="ui-listrow-open" onAction={fn()}>Sample Yew</ListRow>
+    </RowList>
+  ),
+};
+
 const pos = Array.from({ length: 46 }, (_, i) => `PO-${String(i + 1).padStart(5, "0")}`);
 export const Paged: Story = {
   render: () => {

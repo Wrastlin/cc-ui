@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, useState, type ReactElement, type ReactNode } from "react";
+import { Children, useState, type CSSProperties, type ReactElement, type ReactNode } from "react";
 import { GridList, GridListItem } from "react-aria-components";
 import Button from "./Button";
 import InlineMessage from "./InlineMessage";
@@ -115,12 +115,16 @@ export function ListRow({
   className,
   onAction,
   isDisabled,
+  tint,
   children,
 }: {
   id: string;
   /** What typeahead matches and a screen reader reads first. */
   textValue: string;
   className?: string;
+  /** The row's fill when it stands for something with a color key (a crew on the calendar): a token or a color-mix of
+   *  tokens, the same value the key's swatch uses, so a row and its key cannot drift apart. Hover still lights the row. */
+  tint?: string;
   /** The whole row is the target (a tap, Enter): no button nested inside it to carry the action. */
   onAction?: () => void;
   isDisabled?: boolean;
@@ -132,7 +136,8 @@ export function ListRow({
       textValue={textValue}
       onAction={onAction}
       isDisabled={isDisabled}
-      className={["ui-listrow", className].filter(Boolean).join(" ")}
+      className={["ui-listrow", tint && "ui-listrow-tinted", className].filter(Boolean).join(" ")}
+      style={tint ? ({ "--ui-listrow-tint": tint } as CSSProperties) : undefined}
     >
       {children}
     </GridListItem>
