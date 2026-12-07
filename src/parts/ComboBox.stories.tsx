@@ -106,7 +106,7 @@ export const Wrapping: Story = {
     await expect(field.scrollHeight).toBeLessThanOrEqual(field.clientHeight + 1);
     await expect(field.clientHeight).toBeGreaterThan(30);
     await userEvent.clear(field);
-    await userEvent.type(field, "drip{Enter}");
+    await userEvent.type(field, "drip{ArrowDown}{Enter}");
     await expect(field).toHaveValue("Drip Edge 2 in x 10 ft Aluminum White");
   },
 };
