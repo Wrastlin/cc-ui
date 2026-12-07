@@ -83,3 +83,30 @@ export const Loading: Story = {
     await expect(await screen.findByRole("status")).toHaveTextContent("Loading");
   },
 };
+
+const materials = [
+  { id: "ridge", name: "GAF Seal-A-Ridge Ridge Cap Shingles - PEWTER GREY" },
+  { id: "starter", name: "GAF Pro-Start Starter Strip Shingles" },
+  { id: "drip", name: "Drip Edge 2 in x 10 ft Aluminum White" },
+];
+
+/** A long name in a narrow column reads in full on more lines; nothing ends at the field's edge. */
+export const Wrapping: Story = {
+  render: () => (
+    <div className="w-44">
+      <ComboBox label="Material" hideLabel multiline items={materials} defaultSelectedKey="ridge">
+        {(m) => <ListItem id={m.id}>{m.name}</ListItem>}
+      </ComboBox>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const field = c.getByRole("combobox", { name: "Material" }) as HTMLTextAreaElement;
+    await expect(field).toHaveValue("GAF Seal-A-Ridge Ridge Cap Shingles - PEWTER GREY");
+    await expect(field.scrollHeight).toBeLessThanOrEqual(field.clientHeight + 1);
+    await expect(field.clientHeight).toBeGreaterThan(30);
+    await userEvent.clear(field);
+    await userEvent.type(field, "drip{Enter}");
+    await expect(field).toHaveValue("Drip Edge 2 in x 10 ft Aluminum White");
+  },
+};
