@@ -2,11 +2,14 @@
 // Adapted from Adobe's React Aria Tailwind starter (react-spectrum/starters/tailwind), Apache-2.0: LICENSES/.
 
 import { ChevronDown } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type Context, type KeyboardEvent, type ReactNode } from "react";
 import {
   Button,
   ComboBox as AriaComboBox,
+  InputContext,
+  useContextProps,
   type ComboBoxProps as AriaComboBoxProps,
+  type ContextValue,
   type ValidationResult,
 } from "react-aria-components";
 import { withClass } from "./cx";
@@ -26,6 +29,11 @@ export interface ComboBoxProps<T extends object> extends Omit<AriaComboBoxProps<
   onCreate?: (text: string) => void;
   /** Options are still coming: the list shows a loading row in place of "No match". */
   loading?: boolean;
+  /** The value wraps onto as many lines as it needs instead of ending at the field's edge (Aaron 11/23: "we cant have
+   * truncated text"), e.g. "GAF Seal-A-Ridge Ridge Cap Shingles - PEWTER GREY" in a narrow column on a phone. */
+  multiline?: boolean;
+  /** The label is read to a screen reader but not drawn: for a field already named by its row or column. */
+  hideLabel?: boolean;
   children: ReactNode | ((item: T) => ReactNode);
 }
 
@@ -38,6 +46,8 @@ export function ComboBox<T extends object>({
   emptyText = "No match",
   onCreate,
   loading,
+  multiline,
+  hideLabel,
   children,
   items,
   ...props
@@ -60,10 +70,10 @@ export function ComboBox<T extends object>({
       {...(props.inputValue === undefined ? { defaultItems: items ?? props.defaultItems } : { items })}
       className={withClass(props.className, "group flex flex-col gap-1")}
     >
-      <Label>{label}</Label>
-      <FieldGroup>
-        <Input placeholder={placeholder} />
-        <Button className={fieldButton}>
+      <Label className={hideLabel ? "sr-only" : undefined}>{label}</Label>
+      <FieldGroup className={multiline ? "items-stretch" : undefined}>
+        {multiline ? <WrapInput placeholder={placeholder} /> : <Input placeholder={placeholder} />}
+        <Button className={withClass(multiline ? "self-start h-(--cc-ctl-h)" : undefined, fieldButton)}>
           <ChevronDown aria-hidden size={20} />
         </Button>
       </FieldGroup>
@@ -94,5 +104,44 @@ export function ComboBox<T extends object>({
         </ListBox>
       </Popover>
     </AriaComboBox>
+  );
+}
+
+// React Aria's ComboBox hands its field props through InputContext, which only its <input> reads; an <input> cannot wrap.
+// This textarea takes the same props, so typing, the list, arrows and Enter behave as in the one-line field.
+const TextAreaContext = InputContext as unknown as Context<ContextValue<Record<string, unknown>, HTMLTextAreaElement>>;
+
+function WrapInput(own: { placeholder?: string }) {
+  const local = useRef<HTMLTextAreaElement>(null);
+  const [props, ref] = useContextProps(own as Record<string, unknown>, local, TextAreaContext);
+  const { type: _type, onKeyDown, ...rest } = props as Record<string, unknown> & {
+    onKeyDown?: (e: KeyboardEvent<HTMLTextAreaElement>) => void;
+  };
+  const value = String(rest.value ?? "");
+  // A textarea does not grow with its text: it is sized to every line, and again when its column's width changes.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.height = "auto";
+      el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
+    };
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(el.parentElement ?? el);
+    return () => watch.disconnect();
+  }, [value, ref]);
+  return (
+    <textarea
+      {...rest}
+      ref={ref}
+      rows={1}
+      onKeyDown={(e) => {
+        // One value, never two lines of it: Enter picks or commits as it does in the one-line field.
+        if (e.key === "Enter") e.preventDefault();
+        onKeyDown?.(e);
+      }}
+      className="block min-w-0 flex-1 resize-none overflow-hidden border-0 bg-transparent px-3 py-2 text-cc-input leading-snug text-cc-text outline-none placeholder:text-cc-faint disabled:text-cc-muted"
+    />
   );
 }
