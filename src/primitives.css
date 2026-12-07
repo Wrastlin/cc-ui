@@ -511,6 +511,13 @@ button.ui-countrow-hit[data-focus-visible] {
 .ui-fieldrow-act {
   flex: 0 0 auto;
 }
+.ui-fieldrow-pair {
+  flex-wrap: nowrap;
+}
+.ui-fieldrow-pair > .ui-field,
+.ui-fieldrow-pair > * > .ui-field {
+  flex: 1 1 0;
+}
 
 /* ---- Action slot and Card ---- */
 .ui-acts {
