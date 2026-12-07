@@ -73,7 +73,7 @@ export function ComboBox<T extends object>({
       <Label className={hideLabel ? "sr-only" : undefined}>{label}</Label>
       <FieldGroup className={multiline ? "items-stretch" : undefined}>
         {multiline ? <WrapInput placeholder={placeholder} /> : <Input placeholder={placeholder} />}
-        <Button className={withClass(multiline ? "self-start h-(--cc-ctl-h)" : undefined, fieldButton)}>
+        <Button className={multiline ? wrapButton : fieldButton}>
           <ChevronDown aria-hidden size={20} />
         </Button>
       </FieldGroup>
@@ -106,6 +106,9 @@ export function ComboBox<T extends object>({
     </AriaComboBox>
   );
 }
+
+// The chevron sits beside the first line of a wrapped value, not in the middle of three.
+const wrapButton = fieldButton.replace("items-center", "items-start pt-2.5").replace("h-full", "self-stretch");
 
 // React Aria's ComboBox hands its field props through InputContext, which only its <input> reads; an <input> cannot wrap.
 // This textarea takes the same props, so typing, the list, arrows and Enter behave as in the one-line field.
