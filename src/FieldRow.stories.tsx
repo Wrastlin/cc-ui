@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import Button from "./Button";
-import Field, { TextInput } from "./Field";
+import Field, { Select, TextInput } from "./Field";
 import FieldRow from "./FieldRow";
 
 const meta = { title: "Fields/FieldRow", component: FieldRow } satisfies Meta<typeof FieldRow>;
@@ -15,3 +15,14 @@ const fields = (
 );
 export const Default: Story = { args: { children: fields } };
 export const WithAction: Story = { args: { children: fields, action: <Button variant="primary">Find</Button> } };
+export const Pair: Story = {
+  args: {
+    pair: true,
+    children: (
+      <>
+        <Field label="Supplier"><Select defaultValue="all"><option value="all">All</option><option>QXO</option></Select></Field>
+        <Field label="Period"><Select defaultValue="all"><option value="all">All</option><option>Past 30 days</option></Select></Field>
+      </>
+    ),
+  },
+};
