@@ -2,14 +2,13 @@
 // Adapted from Adobe's React Aria Tailwind starter (react-spectrum/starters/tailwind), Apache-2.0: LICENSES/.
 
 import { ChevronDown } from "lucide-react";
-import { useLayoutEffect, useRef, useState, type Context, type KeyboardEvent, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Button,
   ComboBox as AriaComboBox,
   InputContext,
-  useContextProps,
+  useSlottedContext,
   type ComboBoxProps as AriaComboBoxProps,
-  type ContextValue,
   type ValidationResult,
 } from "react-aria-components";
 import { withClass } from "./cx";
@@ -110,41 +109,25 @@ export function ComboBox<T extends object>({
 // The chevron sits beside the first line of a wrapped value, not in the middle of three.
 const wrapButton = fieldButton.replace("items-center", "items-start pt-2.5").replace("h-full", "self-stretch");
 
-// React Aria's ComboBox hands its field props through InputContext, which only its <input> reads; an <input> cannot wrap.
-// This textarea takes the same props, so typing, the list, arrows and Enter behave as in the one-line field.
-const TextAreaContext = InputContext as unknown as Context<ContextValue<Record<string, unknown>, HTMLTextAreaElement>>;
-
-function WrapInput(own: { placeholder?: string }) {
-  const local = useRef<HTMLTextAreaElement>(null);
-  const [props, ref] = useContextProps(own as Record<string, unknown>, local, TextAreaContext);
-  const { type: _type, onKeyDown, ...rest } = props as Record<string, unknown> & {
-    onKeyDown?: (e: KeyboardEvent<HTMLTextAreaElement>) => void;
-  };
-  const value = String(rest.value ?? "");
-  // A textarea does not grow with its text: it is sized to every line, and again when its column's width changes.
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const fit = () => {
-      el.style.height = "auto";
-      el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
-    };
-    fit();
-    const watch = new ResizeObserver(fit);
-    watch.observe(el.parentElement ?? el);
-    return () => watch.disconnect();
-  }, [value, ref]);
+// An <input> cannot wrap and a textarea may not be a combobox (axe aria-allowed-role), so the field stays React Aria's
+// input and, while it is not being typed in, its whole value is drawn wrapped in the same cell; the input's own text
+// is hidden under it. Typing shows the input as usual. The cell is as tall as the wrapped value.
+function WrapInput({ placeholder }: { placeholder?: string }) {
+  const ctx = useSlottedContext(InputContext) as { value?: string } | null;
+  const value = String(ctx?.value ?? "");
   return (
-    <textarea
-      {...rest}
-      ref={ref}
-      rows={1}
-      onKeyDown={(e) => {
-        // One value, never two lines of it: Enter picks or commits as it does in the one-line field.
-        if (e.key === "Enter") e.preventDefault();
-        onKeyDown?.(e);
-      }}
-      className="block min-w-0 flex-1 resize-none overflow-hidden border-0 bg-transparent px-3 py-2 text-cc-input leading-snug text-cc-text outline-none placeholder:text-cc-faint disabled:text-cc-muted"
-    />
+    <div className="grid min-w-0 flex-1">
+      <Input
+        placeholder={placeholder}
+        className="peer col-start-1 row-start-1 self-stretch [&:not(:focus)]:text-transparent"
+      />
+      <span
+        aria-hidden
+        data-wrap-text
+        className="pointer-events-none col-start-1 row-start-1 self-center px-3 py-2 text-cc-input leading-snug break-words whitespace-pre-wrap text-cc-text peer-focus:invisible"
+      >
+        {value}
+      </span>
+    </div>
   );
 }

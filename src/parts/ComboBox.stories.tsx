@@ -101,10 +101,12 @@ export const Wrapping: Story = {
   ),
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    const field = c.getByRole("combobox", { name: "Material" }) as HTMLTextAreaElement;
+    const field = c.getByRole("combobox", { name: "Material" });
+    const shown = canvasElement.querySelector("[data-wrap-text]") as HTMLElement;
     await expect(field).toHaveValue("GAF Seal-A-Ridge Ridge Cap Shingles - PEWTER GREY");
-    await expect(field.scrollHeight).toBeLessThanOrEqual(field.clientHeight + 1);
-    await expect(field.clientHeight).toBeGreaterThan(30);
+    await expect(shown.textContent).toBe("GAF Seal-A-Ridge Ridge Cap Shingles - PEWTER GREY");
+    await expect(shown.scrollWidth).toBeLessThanOrEqual(shown.clientWidth + 1);
+    await expect(shown.clientHeight).toBeGreaterThan(40);
     await userEvent.clear(field);
     await userEvent.type(field, "drip{ArrowDown}{Enter}");
     await expect(field).toHaveValue("Drip Edge 2 in x 10 ft Aluminum White");
