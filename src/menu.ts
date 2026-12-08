@@ -26,9 +26,6 @@ const MAIN = [
   ["Estimates", "/estimating/queue", "estimating"],
   ["Commercial", "/commercial", "commercial"],
   ["Metal panels", "/panels", "panels"],
-  ["PDF editor", "/pdf", "dashboard"],
-  // The drone flight setup per job (cc-app /drone, 11/13); the remote opens it too, from Pilot 2's fixed address.
-  ["Drone", "/drone", "dashboard"],
 ] as const;
 
 // The rail is the everyday tools only (Aaron, 2026-10-26: "our app is an absolute mess ... i dont really know how to
@@ -56,11 +53,7 @@ const ALL = [...MAIN, ...BRICKS];
 /** What a person's grants open, in rail order: the main list, the rest under More, and the Bricks links apart. */
 export function menuFor(apps: readonly string[]): { main: MenuLink[]; more: MenuLink[]; bricks: MenuLink[] } {
   const rail: MenuLink[] = [
-    // How C&C does its work, every trade and procedure with the manufacturer standards (SOP/, Aaron 10/18; named Academy 10/19, the path kept).
-    // Admins only while it is built (Aaron, 2026-10-19); cc-app adds the "academy" grant (lib/library/access withAcademy).
-    ...(apps.includes("academy") ? [["Academy", "/library/index.html"] as const] : []),
-    // Record a process (screen and voice, or a dropped recording) into SOP steps (cc-app /record, Aaron 10/19).
-    ...(apps.includes("academy") ? [["Record", "/record"] as const] : []),
+    // Academy, Record, the PDF editor screen, Drone and the app's Drive page were set aside 2026-12-08 (cc-app Parked/tools-aside).
     // Time has no grant: everyone has hours and time off. Email left the app 11/1 (cc-app #490).
     ["Time", "/time"],
     ...MAIN.filter(([, , app]) => apps.includes(app)).map(
@@ -133,6 +126,8 @@ const SECTIONS: readonly SectionDef[] = [
       { label: "Time", href: "/time" },
       // Candidates, their status process and the application forms on one page (Aaron 12/2). Admins only.
       { label: "Hiring", href: "/core/hiring", grant: "admin" },
+      // The office CRMP: Sales and service and Tools were set aside 2026-12-08, and a heading never holds one link.
+      { label: "CRMP", href: "/admin", grant: "crmp" },
     ],
   },
   // The id stays "bricks" so /apps/bricks keeps opening it: Bricks is the warehouse taking over the shop (Aaron 11/3).
@@ -143,20 +138,6 @@ const SECTIONS: readonly SectionDef[] = [
       { label: "Shop", href: "/inventory/shop", grant: "inventory" },
       { label: "Shop printer", href: "/inventory/shop/print", grant: "inventory" },
       { label: "Bricks Hardware", href: "/bricks", grant: "bricks" },
-    ],
-  },
-  // Sales and service was set aside 2026-12-08 (Canvass, Contacts, Forms, Document requests, Marketing, the customer
-  // portal; Rotation retired). The office CRMP stays; a heading never holds one link, so it sits under Tools.
-  {
-    id: "tools", title: "Tools", home: "/apps/tools",
-    tabs: [
-      { label: "CRMP", href: "/admin", grant: "crmp" },
-      { label: "PDF editor", href: "/pdf", grant: "dashboard" },
-      { label: "Drone", href: "/drone", grant: "dashboard" },
-      { label: "Academy", href: "/library/index.html", grant: "academy" },
-      { label: "Record", href: "/record", grant: "academy" },
-      // Every job's media in one place (cc-app /admin/drive); Resolutions came off the app 12/8, its files stay here. Admins only.
-      { label: "Drive", href: "/admin/drive", grant: "admin" },
     ],
   },
 ];

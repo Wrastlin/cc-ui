@@ -35,8 +35,8 @@ test("estimating holds every kind of estimate, and its tools show its tabs", () 
 
 test("grants still decide what shows", () => {
   // Time has no grant, so Crews is always there; the rest follow what the person holds.
-  assert.deepEqual(menuSections(["crmp"]).map((s) => s.id), ["crews", "tools"]);
-  assert.deepEqual(menuSections(["crmp"])[0].links.map(([l]) => l), ["Time"]);
+  assert.deepEqual(menuSections(["crmp"]).map((s) => s.id), ["crews"]);
+  assert.deepEqual(menuSections(["crmp"])[0].links.map(([l]) => l), ["Time", "CRMP"]);
 });
 
 test("no heading holds a single link when every grant is held", () => {
