@@ -37,7 +37,6 @@ const MAIN = [
   // The drone flight setup per job (cc-app /drone, 11/13); the remote opens it too, from Pilot 2's fixed address.
   ["Drone", "/drone", "dashboard"],
   ["Rotation", "/inspection-rotation", "inspection-rotation"],
-  ["Whiteboard", "/whiteboard", "whiteboard"],
 ] as const;
 
 // The rail is the everyday tools only (Aaron, 2026-10-26: "our app is an absolute mess ... i dont really know how to
@@ -176,7 +175,6 @@ const SECTIONS: readonly SectionDef[] = [
   {
     id: "tools", title: "Tools", home: "/apps/tools",
     tabs: [
-      { label: "Whiteboard", href: "/whiteboard", grant: "whiteboard" },
       { label: "PDF editor", href: "/pdf", grant: "dashboard" },
       { label: "Drone", href: "/drone", grant: "dashboard" },
       { label: "Academy", href: "/library/index.html", grant: "academy" },
