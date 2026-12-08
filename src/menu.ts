@@ -21,7 +21,6 @@ const MAIN = [
   // the workspace's Parked/jobs-aside.
   ["Production", "/production", "production"],
   ["CRMP", "/admin", "crmp"],
-  ["Canvass", "/canvass", "canvass"],
   ["Subcontracts", "/subcontracts", "subcontracts"],
   // Daily log (/tracking) is deliberately not here since 2026-09-16: no one opened it. Putting it back is one line.
   ["Estimates", "/estimating/queue", "estimating"],
@@ -30,14 +29,13 @@ const MAIN = [
   ["PDF editor", "/pdf", "dashboard"],
   // The drone flight setup per job (cc-app /drone, 11/13); the remote opens it too, from Pilot 2's fixed address.
   ["Drone", "/drone", "dashboard"],
-  ["Rotation", "/inspection-rotation", "inspection-rotation"],
 ] as const;
 
 // The rail is the everyday tools only (Aaron, 2026-10-26: "our app is an absolute mess ... i dont really know how to
 // navigate"). Picked from 30 days of opens by the team, Aaron's own left out. Everything else sits under More, still one
 // click away (2026-10-19: "hide the others in a 'more' tab so i can access them still"). Back on the rail is one line.
 const EVERYDAY = new Set<string>([
-  "/production", "/subcontracts", "/estimating/queue", "/canvass",
+  "/production", "/subcontracts", "/estimating/queue",
 ]);
 
 // Kept on the Bricks heading; its other links go under More with the rest.
@@ -147,17 +145,12 @@ const SECTIONS: readonly SectionDef[] = [
       { label: "Bricks Hardware", href: "/bricks", grant: "bricks" },
     ],
   },
-  {
-    id: "sales", title: "Sales and service", home: "/apps/sales",
-    tabs: [
-      { label: "CRMP", href: "/admin", grant: "crmp" },
-      { label: "Canvass", href: "/canvass", grant: "canvass" },
-      { label: "Rotation", href: "/inspection-rotation", grant: "inspection-rotation" },
-    ],
-  },
+  // Sales and service was set aside 2026-12-08 (Canvass, Contacts, Forms, Document requests, Marketing, the customer
+  // portal; Rotation retired). The office CRMP stays; a heading never holds one link, so it sits under Tools.
   {
     id: "tools", title: "Tools", home: "/apps/tools",
     tabs: [
+      { label: "CRMP", href: "/admin", grant: "crmp" },
       { label: "PDF editor", href: "/pdf", grant: "dashboard" },
       { label: "Drone", href: "/drone", grant: "dashboard" },
       { label: "Academy", href: "/library/index.html", grant: "academy" },
