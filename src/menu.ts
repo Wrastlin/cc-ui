@@ -16,16 +16,10 @@ export type MenuLink = readonly [label: string, href: string];
 // Zoho opens from Bricks' own menu. Back 11/5 (Aaron: "PDF editor should be part of the app! Same as rotation"): PDF
 // editor and Rotation; Metal panels moved into Estimating ("put it in the estimation system").
 const MAIN = [
-  // The Jobs list (score, attention, board) is off every menu since 11/6 (Aaron: "that whole job section is a mess that
-  // we're not currently using"); the page stays at /jobs until he says to delete it.
-  // Each job's money from every system side by side, and where two records disagree (Aaron, 2026-10-15). The
-  // "checks" grant is not stored: cc-app adds it for the people who see job dollars (lib/calendar/access canSeeMoney).
-  ["Checks", "/checks", "checks"],
-  // Done work not yet paid (cc-app /money/unpaid, 11/7); the same money gate as Checks.
-  ["Unpaid work", "/money/unpaid", "checks"],
+  // The Jobs section (Job folders, Checks, Unpaid work and the jobs lists) was set aside 2026-12-08 (Aaron: "unpaid work,
+  // and probably jobs ... i don't want on our app as we work through design, but they are important"); its pages are in
+  // the workspace's Parked/jobs-aside.
   ["Production", "/production", "production"],
-  // The paper job folders, each opened by the QR tag taped to it; the production grant opens them (Aaron, 2026-10-09).
-  ["Job folders", "/folders", "production"],
   ["CRMP", "/admin", "crmp"],
   ["Canvass", "/canvass", "canvass"],
   ["Subcontracts", "/subcontracts", "subcontracts"],
@@ -121,15 +115,6 @@ const SECTIONS: readonly SectionDef[] = [
     under: ["/production", "/core/production"],
   },
   {
-    id: "jobs", title: "Jobs", home: "/apps/jobs",
-    tabs: [
-      { label: "Job folders", href: "/folders", grant: "production" },
-      // Each job's money from every system side by side; "checks" is added by cc-app for the people who see job dollars.
-      { label: "Checks", href: "/checks", grant: "checks" },
-      { label: "Unpaid work", href: "/money/unpaid", grant: "checks" },
-    ],
-  },
-  {
     id: "estimating", title: "Estimating", home: "/core/estimating", views: true,
     tabs: [
       // The team's most opened page (cc-app lib/menu-order.ts); with no tab it was off every menu once the rail became sections.
@@ -140,7 +125,8 @@ const SECTIONS: readonly SectionDef[] = [
       { label: "Plan bids", href: "/core/estimating?p=plan_bid", grant: "estimating" },
       { label: "Metal panels", href: "/panels", grant: "panels" },
     ],
-    under: ["/estimating", "/commercial", "/core/estimating", "/panels"],
+    // The job page (/jobs/<number>) is the estimator the Queue opens, so it shows Estimating's tabs.
+    under: ["/estimating", "/commercial", "/core/estimating", "/panels", "/jobs"],
   },
   {
     id: "crews", title: "Crews", home: "/apps/crews",
