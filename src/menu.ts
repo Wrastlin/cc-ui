@@ -24,8 +24,7 @@ const MAIN = [
   ["Subcontracts", "/subcontracts", "subcontracts"],
   // Daily log (/tracking) is deliberately not here since 2026-09-16: no one opened it. Putting it back is one line.
   ["Estimates", "/estimating/queue", "estimating"],
-  ["Commercial", "/commercial", "commercial"],
-  ["Metal panels", "/panels", "panels"],
+  // Commercial takeoffs, Plan bids, Metal panels and the Exterior estimates were set aside 2026-12-08 (cc-app Parked/estimating-aside).
 ] as const;
 
 // The rail is the everyday tools only (Aaron, 2026-10-26: "our app is an absolute mess ... i dont really know how to
@@ -113,11 +112,9 @@ const SECTIONS: readonly SectionDef[] = [
       { label: "Residential", href: "/core/estimating?p=residential", grant: "estimating" },
       { label: "Insurance", href: "/core/estimating?p=insurance", grant: "estimating" },
       { label: "Commercial", href: "/core/estimating?p=commercial", grant: "commercial" },
-      { label: "Plan bids", href: "/core/estimating?p=plan_bid", grant: "estimating" },
-      { label: "Metal panels", href: "/panels", grant: "panels" },
     ],
     // The job page (/jobs/<number>) is the estimator the Queue opens, so it shows Estimating's tabs.
-    under: ["/estimating", "/commercial", "/core/estimating", "/panels", "/jobs"],
+    under: ["/estimating", "/core/estimating", "/jobs"],
   },
   {
     id: "crews", title: "Crews", home: "/apps/crews",
