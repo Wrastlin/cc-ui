@@ -14,7 +14,7 @@ test("row two is a section's own views, never its sibling tools (P15, Aaron 11/9
   assert.equal(rowTwo(all, "/time"), null);
   assert.equal(rowTwo(all, "/folders"), null);
   assert.equal(rowTwo(all, "/whiteboard"), null);
-  assert.ok(rowTwo(all, "/estimating/queue")?.tabs.some((t) => t.label === "Queue" && t.current));
+  assert.ok(rowTwo(all, "/core/production")?.tabs.some((t) => t.label === "Queue" && t.current));
 });
 
 test("Production: Calendar, Queue and Settings head every Production page, its job and person pages too (Aaron 12/2)", async () => {

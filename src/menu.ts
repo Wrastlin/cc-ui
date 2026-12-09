@@ -23,15 +23,15 @@ const MAIN = [
   ["CRMP", "/admin", "crmp"],
   ["Subcontracts", "/subcontracts", "subcontracts"],
   // Daily log (/tracking) is deliberately not here since 2026-09-16: no one opened it. Putting it back is one line.
-  ["Estimates", "/estimating/queue", "estimating"],
-  // Commercial takeoffs, Plan bids, Metal panels and the Exterior estimates were set aside 2026-12-08 (cc-app Parked/estimating-aside).
+  // Estimating (home, queue, pay invoice, one job's estimate) was set aside 2026-12-08 (Aaron: "Take it off and we'll
+  // build the queue later"); its pages are in the workspace's Parked/estimating and Parked/estimating-aside.
 ] as const;
 
 // The rail is the everyday tools only (Aaron, 2026-10-26: "our app is an absolute mess ... i dont really know how to
 // navigate"). Picked from 30 days of opens by the team, Aaron's own left out. Everything else sits under More, still one
 // click away (2026-10-19: "hide the others in a 'more' tab so i can access them still"). Back on the rail is one line.
 const EVERYDAY = new Set<string>([
-  "/production", "/subcontracts", "/estimating/queue",
+  "/production", "/subcontracts",
 ]);
 
 // Kept on the Bricks heading; its other links go under More with the rest.
@@ -103,18 +103,6 @@ const SECTIONS: readonly SectionDef[] = [
       },
     ],
     under: ["/production", "/core/production"],
-  },
-  {
-    id: "estimating", title: "Estimating", home: "/core/estimating", views: true,
-    tabs: [
-      // The team's most opened page (cc-app lib/menu-order.ts); with no tab it was off every menu once the rail became sections.
-      { label: "Queue", href: "/estimating/queue", grant: "estimating" },
-      { label: "Residential", href: "/core/estimating?p=residential", grant: "estimating" },
-      { label: "Insurance", href: "/core/estimating?p=insurance", grant: "estimating" },
-      { label: "Commercial", href: "/core/estimating?p=commercial", grant: "commercial" },
-    ],
-    // The job page (/jobs/<number>) is the estimator the Queue opens, so it shows Estimating's tabs.
-    under: ["/estimating", "/core/estimating", "/jobs"],
   },
   {
     id: "crews", title: "Crews", home: "/apps/crews",

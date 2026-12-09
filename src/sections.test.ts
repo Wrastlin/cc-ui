@@ -22,15 +22,9 @@ test("every menu link is reached from a section", () => {
   }
 });
 
-test("estimating holds every kind of estimate, and its tools show its tabs", () => {
-  const est = menuSections(ALL).find((s) => s.id === "estimating");
-  assert.deepEqual(est?.links.map(([l]) => l), ["Queue", "Residential", "Insurance", "Commercial"]);
-  assert.equal(sectionTabs(ALL, "/estimating/queue")?.section.id, "estimating");
-  assert.deepEqual(sectionTabs(ALL, "/estimating/queue")?.tabs.filter((t) => t.current).map((t) => t.label), ["Queue"]);
-  assert.equal(sectionTabs(ALL, "/jobs/22-1215")?.section.id, "estimating");
-  const res = sectionTabs(ALL, "/core/estimating", "?p=residential");
-  assert.deepEqual(res?.tabs.filter((t) => t.current).map((t) => t.label), ["Residential"]);
-  assert.equal(sectionTabs(ALL, "/core/estimating")?.tabs.some((t) => t.current), false);
+test("Estimating is off the menu (set aside 2026-12-08)", () => {
+  assert.equal(menuSections(ALL).some((s) => s.id === "estimating"), false);
+  assert.equal(sectionTabs(ALL, "/jobs/22-1215"), null);
 });
 
 test("grants still decide what shows", () => {
