@@ -28,9 +28,9 @@ test("Estimating is off the menu (set aside 2026-12-08)", () => {
 });
 
 test("grants still decide what shows", () => {
-  // Time has no grant, so Crews is always there; the rest follow what the person holds.
+  // Time and Learn have no grant, so Crews is always there; the rest follow what the person holds.
   assert.deepEqual(menuSections(["crmp"]).map((s) => s.id), ["crews"]);
-  assert.deepEqual(menuSections(["crmp"])[0].links.map(([l]) => l), ["Time", "CRMP"]);
+  assert.deepEqual(menuSections(["crmp"])[0].links.map(([l]) => l), ["Time", "Learn", "CRMP"]);
 });
 
 test("no heading holds a single link when every grant is held", () => {
