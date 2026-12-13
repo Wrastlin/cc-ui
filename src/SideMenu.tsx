@@ -13,7 +13,7 @@ import { isCurrent, menuSections, type MenuLink } from "./menu";
 
 // A folded rail is these alone, so each link keeps one beside its name.
 const ICON: Record<string, LucideIcon> = {
-  "/time": Clock, "/learn": GraduationCap, "/tasks": ListChecks, "/inventory/upload": Upload,
+  "/time": Clock, "/tasks": ListChecks, "/inventory/upload": Upload,
   "/jobs": Briefcase, "/checks": Scale, "/money/unpaid": HandCoins, "/contacts": Contact, "/zoho": BookOpen,
   "/forms": ClipboardList,
   "/pdf": FileText, "/templates": Files, "/production": CalendarRange, "/core/production/calendar": CalendarRange, "/core/production": ListOrdered,
