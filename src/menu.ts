@@ -109,9 +109,6 @@ const SECTIONS: readonly SectionDef[] = [
     tabs: [
       { label: "Subcontracts", href: "/subcontracts", grant: "subcontracts" },
       { label: "Time", href: "/time" },
-      // Teaching videos on roofing, siding and gutters for the whole team, like Time (Aaron 12/13: "a lightweight app to
-      // stream and like/dislike/comment").
-      { label: "Learn", href: "/learn" },
       // Candidates, their status process and the application forms on one page (Aaron 12/2). Admins only.
       { label: "Hiring", href: "/core/hiring", grant: "admin" },
       // The office CRMP: Sales and service and Tools were set aside 2026-12-08, and a heading never holds one link.
@@ -179,7 +176,7 @@ export function rowTwo(apps: readonly string[], path: string, search = ""): Sect
  */
 export function menuLabel(path: string): string | null {
   const all: (readonly [string, string])[] = [
-    ["Library", "/library"], ["Time", "/time"], ["Learn", "/learn"], ["Tasks", "/tasks"], ["Upload", "/inventory/upload"],
+    ["Library", "/library"], ["Time", "/time"], ["Tasks", "/tasks"], ["Upload", "/inventory/upload"],
     ...ALL.map(([l, h]) => [l, h] as const),
   ];
   let best: string | null = null;
